@@ -1,0 +1,4 @@
+dev-server.mjs
+scripts/
+.env
+.env.*

@@ -1,11 +1,20 @@
 # Ignorar configurações sensíveis
 /src/main/resources/application.properties
+/src/main/resources/application-mysql-local.yml
+.env
+.env.*
+*.pem
+*.key
 
 # Ignorar pastas de build
 /target
+node_modules/
+.vercel/
 
-# Ignorar arquivos de IDE
+# Ignorar arquivos de IDE e sistema
 *.iml
 *.log
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db

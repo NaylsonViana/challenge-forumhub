@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Vozzo</title>
+  <meta name="description" content="Vozzo — um fórum simples, seguro e sem rastreadores.">
+  <meta name="theme-color" content="#f2f4ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0f2b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="intro-playing">
+  <!-- Animação de abertura: aparece uma vez por sessão do navegador (clique ou tecla pula). -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <img class="intro-mark" src="/favicon.svg" alt="" width="76" height="76">
+      <p class="intro-title">
+        <span>Bem-vindo</span> <span>ao</span> <span class="intro-brand">Vozzo</span>
+      </p>
+      <p class="intro-sub">Escolha uma categoria ou veja o que está rolando agora.</p>
+      <div class="intro-bar"><span></span></div>
+    </div>
+  </div>
+
+  <a class="skip" href="#app">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner glass">
+      <a class="brand" href="#/" aria-label="Vozzo — início">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="30" height="30">
+        <span class="brand-name">Vo<span>zzo</span></span>
+      </a>
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <input id="search-input" type="search" name="q" placeholder="Buscar tópicos…" maxlength="100" aria-label="Buscar tópicos">
+      </form>
+      <nav id="account" class="account" aria-label="Conta"></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1">
+    <noscript><p class="notice">O Vozzo precisa de JavaScript ativado.</p></noscript>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="wrap footer">
+    <span>Seus dados: o e-mail serve só para entrar e nunca aparece no fórum. A senha fica guardada apenas como hash. Nada de rastreadores.</span>
+  </footer>
+</body>
+</html>
