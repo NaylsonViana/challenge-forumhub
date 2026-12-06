@@ -1,0 +1,21 @@
+# Perfil de DESENVOLVIMENTO local (ative com SPRING_PROFILES_ACTIVE=dev). Usa banco H2 em memória,
+# no modo de compatibilidade com MySQL. Para usar o seu MySQL local, veja application-mysql-local.example.yml.
+spring:
+  datasource:
+    url: jdbc:h2:mem:forumhub;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+server:
+  port: 8080
+
+app:
+  require-proxy-secret: false
+  secure-cookies: false
+  token-cookie: forumhub_token
+  # Valores APENAS para testes locais (o perfil dev usa banco em memória e nunca deve ir para produção).
+  proxy-secret: ${PROXY_SECRET:dev-local-proxy-secret-0123456789abcdef}
+  jwt-secret: ${JWT_SECRET:dev-local-jwt-secret-nao-use-em-producao-0123456789}
+  admin-nome: ${ADMIN_NOME:dev_admin}
+  admin-email: ${ADMIN_EMAIL:admin@forumhub.test}
+  admin-senha: ${ADMIN_SENHA:senha-local-de-teste-42}

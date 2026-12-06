@@ -1,0 +1,66 @@
+# Configuração de PRODUÇÃO. Todos os segredos vêm de variáveis de ambiente — nunca coloque senhas aqui.
+spring:
+  application:
+    name: forumhub
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    # Formato JDBC com SSL obrigatório. Ex.: jdbc:mysql://HOST:PORTA/forumhub?sslMode=REQUIRED
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  jpa:
+    open-in-view: false
+    hibernate:
+      # O esquema do banco é controlado SÓ pelo Flyway (src/main/resources/db/migration).
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        type:
+          preferred_instant_jdbc_type: TIMESTAMP
+  h2:
+    console:
+      enabled: false
+  main:
+    banner-mode: off
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  max-http-request-header-size: 16KB
+  tomcat:
+    max-http-form-post-size: 16KB
+    max-swallow-size: 64KB
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+    whitelabel:
+      enabled: false
+
+app:
+  # Segredo compartilhado com o proxy da Vercel. Sem ele, o backend recusa as requisições.
+  proxy-secret: ${PROXY_SECRET:}
+  require-proxy-secret: true
+  secure-cookies: true
+  # Chave que assina os tokens JWT (mínimo 32 caracteres). Gere uma aleatória e guarde só no servidor.
+  jwt-secret: ${JWT_SECRET:}
+  jwt-validade: 8h
+  # O prefixo __Host- obriga o navegador a só aceitar o cookie via HTTPS, no domínio exato.
+  token-cookie: __Host-forumhub_token
+  # Opcional: cria a conta de administrador na primeira inicialização.
+  admin-nome: ${ADMIN_NOME:}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-senha: ${ADMIN_SENHA:}
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.orm.incubating: WARN

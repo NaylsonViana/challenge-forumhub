@@ -1,0 +1,8 @@
+# EXEMPLO para rodar com o seu MySQL local. Copie para "application-mysql-local.yml" (que o Git ignora),
+# preencha e rode com os perfis "dev,mysql-local":
+#   mvn spring-boot:run "-Dspring-boot.run.profiles=dev,mysql-local"
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/forumhub?createDatabaseIfNotExist=true&characterEncoding=UTF-8
+    username: SEU_USUARIO
+    password: SUA_SENHA

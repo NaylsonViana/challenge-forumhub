@@ -1,0 +1,14 @@
+{
+  "name": "forumhub-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site do Vozzo (estático) + proxy para a API Java do FórumHub. Sem dependências externas.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test:security": "node scripts/teste-seguranca.mjs"
+  }
+}

@@ -1,0 +1,14 @@
+# Só o necessário para compilar a API entra na imagem Docker.
+target/
+frontend/
+.mvn/
+mvnw
+mvnw.cmd
+.idea/
+.vscode/
+*.iml
+*.md
+.env
+.env.*
+src/main/resources/application.properties
+src/main/resources/application-mysql-local.yml
